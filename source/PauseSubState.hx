@@ -304,14 +304,10 @@ class PauseSubState extends MusicBeatSubstate
 		PlayState.instance.vocals.volume = 0;
 
 		if(noTrans)
-		{
-			FlxTransitionableState.skipNextTransOut = true;
-			FlxG.resetState();
-		}
-		else
-		{
-			MusicBeatState.resetState();
-		}
+		FlxTransitionableState.skipNextTransOut = true;
+
+		// Construct a fresh PlayState instead of resetting a destroyed state.
+		FlxG.switchState(() -> new PlayState());
 	}
 
 	override function destroy()
